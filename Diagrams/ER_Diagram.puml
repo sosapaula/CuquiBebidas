@@ -1,0 +1,55 @@
+@startuml
+!define Table(name,desc) class name as "desc" << (T,#FFAAAA) >>
+
+Table(Category, "Categories") {
+  + Id : int <<PK>>
+  --
+  Name : string
+}
+
+Table(Beverage, "Beverages") {
+  + Id : int <<PK>>
+  --
+  Name : string
+  Price : decimal
+  CategoryId : int <<FK>>
+}
+
+Table(Inventory, "Inventories") {
+  + Id : int <<PK>>
+  --
+  BeverageId : int <<FK>>
+  Quantity : int
+}
+
+Table(Customer, "Customers") {
+  + Id : int <<PK>>
+  --
+  FullName : string
+  Email : string
+}
+
+Table(Sale, "Sales") {
+  + Id : int <<PK>>
+  --
+  Date : datetime
+  CustomerId : int <<FK>>
+  Total : decimal
+}
+
+Table(SaleItem, "SaleItems") {
+  + Id : int <<PK>>
+  --
+  SaleId : int <<FK>>
+  BeverageId : int <<FK>>
+  Quantity : int
+  UnitPrice : decimal
+}
+
+Category ||--o{ Beverage : contains
+Beverage ||--o{ Inventory : has
+Customer ||--o{ Sale : places
+Sale ||--o{ SaleItem : contains
+Beverage ||--o{ SaleItem : sold_as
+
+@enduml
